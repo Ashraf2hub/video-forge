@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VideoForge AI - حرر فيديوهاتك باحتراف مع الذكاء الاصطناعي</title>
+  <meta name="description" content="VideoForge AI هو محرر فيديو احترافي مدعوم بالذكاء الاصطناعي. أضف ترجمات، تأثيرات، فلاتر احترافية وأكثر في دقائق." />
+  <meta property="og:title" content="VideoForge AI - حرر فيديوهاتك باحتراف" />
+  <meta property="og:description" content="محرر فيديو بالذكاء الاصطناعي - ترجمة تلقائية، تأثيرات احترافية، فلاتر سينمائية" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/landing.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <a href="/" class="nav-logo">
+      <div class="nav-logo-icon">🎬</div>
+      <span>VideoForge AI</span>
+    </a>
+    <div class="nav-links">
+      <a href="#features">المميزات</a>
+      <a href="#effects">التأثيرات</a>
+      <a href="#how">كيف يعمل</a>
+      <a href="#pricing">الأسعار</a>
+    </div>
+    <div class="nav-actions">
+      <a href="#" class="nav-login">تسجيل الدخول</a>
+      <a href="editor.html" class="btn btn-primary btn-sm">ابدأ مجاناً ✨</a>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <img src="assets/hero_bg.png" alt="" class="hero-bg-image" loading="eager" />
+    </div>
+    <div class="glow-orb glow-orb-purple hero-orb-1"></div>
+    <div class="glow-orb glow-orb-blue hero-orb-2"></div>
+    <div class="glow-orb glow-orb-cyan hero-orb-3"></div>
+    <div class="hero-particles" id="heroParticles"></div>
+
+    <div class="hero-content">
+      <div class="hero-badge">
+        <div class="badge badge-purple">
+          <span>🚀 جديد</span>
+          ذكاء اصطناعي متقدم
+        </div>
+      </div>
+
+      <h1 class="hero-title heading-xl">
+        <span class="line-1">حرر فيديوهاتك</span>
+        <span class="line-2">باحتراف مع الذكاء الاصطناعي</span>
+      </h1>
+
+      <p class="hero-desc">
+        VideoForge AI يحول فيديوهاتك العادية إلى محتوى احترافي مذهل في دقائق.
+        ترجمة تلقائية، تأثيرات سينمائية، فلاتر الألوان وأكثر.
+      </p>
+
+      <div class="hero-actions">
+        <a href="editor.html" class="btn btn-primary btn-lg">
+          🎬 ابدأ التحرير مجاناً
+        </a>
+        <a href="#features" class="btn btn-secondary btn-lg">
+          ▶ شاهد كيف يعمل
+        </a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-value">2M+</div>
+          <div class="hero-stat-label">مستخدم نشط</div>
+        </div>
+        <div class="hero-stat-divider"></div>
+        <div class="hero-stat">
+          <div class="hero-stat-value">50M+</div>
+          <div class="hero-stat-label">فيديو محرر</div>
+        </div>
+        <div class="hero-stat-divider"></div>
+        <div class="hero-stat">
+          <div class="hero-stat-value">4.9⭐</div>
+          <div class="hero-stat-label">تقييم المستخدمين</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero Editor Preview -->
+    <div class="hero-preview container">
+      <div class="hero-preview-wrapper">
+        <div class="hero-preview-overlay"></div>
+        <div class="hero-preview-inner">
+          <div class="editor-demo-preview" id="editorDemoPreview">
+            <!-- Animated editor preview -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE - Platform names -->
+  <div class="marquee-section">
+    <p class="marquee-label">يعمل مع المنصات الكبرى</p>
+    <div class="marquee-track" id="marqueeTrack">
+      <div class="marquee-item"><span>▶</span> YouTube</div>
+      <div class="marquee-dot"></div>
+      <div class="marquee-item">📱 TikTok</div>
+      <div class="marquee-dot"></div>
+      <div class="marquee-item">📸 Instagram</div>
+      <div class="marquee-dot"></div>
+      <div class="marquee-item">💼 LinkedIn</div>
+      <div class="marquee-dot"></div>
+      <div class="marquee-item">🐦 Twitter / X</div>
+      <div class="marquee-dot"></div>
+      <div class="marquee-item">🎵 Snapchat</div>
+      <div class="marquee-dot"></div>
+      <div class="marquee-item">📺 Vimeo</div>
+      <div class="marquee-dot"></div>
+      <div class="marquee-item"><span>▶</span> YouTube</div>
+      <div class="marquee-dot"></div>
+      <div class="marquee-item">📱 TikTok</div>
+      <div class="marquee-dot"></div>
+      <div class="marquee-item">📸 Instagram</div>
+      <div class="marquee-dot"></div>
+      <div class="marquee-item">💼 LinkedIn</div>
+      <div class="marquee-dot"></div>
+      <div class="marquee-item">🐦 Twitter / X</div>
+      <div class="marquee-dot"></div>
+      <div class="marquee-item">🎵 Snapchat</div>
+      <div class="marquee-dot"></div>
+      <div class="marquee-item">📺 Vimeo</div>
+    </div>
+  </div>
+
+  <!-- FEATURES SECTION -->
+  <section class="section features-section" id="features">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge">
+          <div class="badge badge-purple">✨ المميزات</div>
+        </div>
+        <h2 class="section-title heading-lg">كل ما تحتاجه في مكان واحد</h2>
+        <p class="section-desc">أدوات تحرير احترافية مدعومة بالذكاء الاصطناعي تجعل إنتاج المحتوى سهلاً وسريعاً</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card glass-card">
+          <div class="feature-icon feature-icon-purple">🤖</div>
+          <h3 class="feature-title heading-sm">ترجمة تلقائية بالذكاء الاصطناعي</h3>
+          <p class="feature-desc">حول كلامك إلى ترجمات مزامنة تلقائياً مع الفيديو بدقة 99% وأكثر من 50 لغة</p>
+        </div>
+        <div class="feature-card glass-card">
+          <div class="feature-icon feature-icon-blue">🎨</div>
+          <h3 class="feature-title heading-sm">فلاتر ألوان سينمائية</h3>
+          <p class="feature-desc">أكثر من 100 فلتر لون احترافي لإضفاء مظهر سينمائي مذهل على فيديوهاتك</p>
+        </div>
+        <div class="feature-card glass-card">
+          <div class="feature-icon feature-icon-cyan">✨</div>
+          <h3 class="feature-title heading-sm">تأثيرات وانتقالات</h3>
+          <p class="feature-desc">مئات التأثيرات والانتقالات الاحترافية لجعل فيديوهاتك أكثر جاذبية</p>
+        </div>
+        <div class="feature-card glass-card">
+          <div class="feature-icon feature-icon-pink">📝</div>
+          <h3 class="feature-title heading-sm">نصوص وعناوين متحركة</h3>
+          <p class="feature-desc">أضف نصوصاً وعناوين بتأثيرات حركية احترافية بنقرة واحدة</p>
+        </div>
+        <div class="feature-card glass-card">
+          <div class="feature-icon feature-icon-orange">⚡</div>
+          <h3 class="feature-title heading-sm">تحكم في السرعة</h3>
+          <p class="feature-desc">Slow motion وسرعة مضاعفة مع إبقاء جودة الفيديو عالية</p>
+        </div>
+        <div class="feature-card glass-card">
+          <div class="feature-icon feature-icon-green">🎵</div>
+          <h3 class="feature-title heading-sm">موسيقى وتأثيرات صوتية</h3>
+          <p class="feature-desc">مكتبة ضخمة من الموسيقى والمؤثرات الصوتية بدون حقوق ملكية</p>
+        </div>
+      </div>
+
+      <!-- Features Image -->
+      <div style="margin-top: 60px; border-radius: 24px; overflow: hidden; border: 1px solid rgba(139,92,246,0.2); box-shadow: 0 30px 80px rgba(139,92,246,0.15);">
+        <img src="assets/features_mockup.png" alt="واجهة VideoForge AI" style="width:100%; display:block;" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <!-- EFFECTS SECTION -->
+  <section class="section effects-section" id="effects">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge">
+          <div class="badge badge-blue">🎭 التأثيرات</div>
+        </div>
+        <h2 class="section-title heading-lg">تأثيرات احترافية لكل مناسبة</h2>
+        <p class="section-desc">اختر من مئات التأثيرات المصممة خصيصاً للمحتوى الاجتماعي</p>
+      </div>
+
+      <div class="effects-tabs">
+        <button class="effect-tab active" data-filter="all">الكل</button>
+        <button class="effect-tab" data-filter="captions">الترجمة</button>
+        <button class="effect-tab" data-filter="filters">الفلاتر</button>
+        <button class="effect-tab" data-filter="text">النصوص</button>
+        <button class="effect-tab" data-filter="transitions">الانتقالات</button>
+      </div>
+
+      <div class="effects-showcase-grid" id="effectsGrid">
+        <!-- Generated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section how-section" id="how">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge">
+          <div class="badge badge-green">📋 الخطوات</div>
+        </div>
+        <h2 class="section-title heading-lg">كيف يعمل VideoForge AI؟</h2>
+        <p class="section-desc">ثلاث خطوات بسيطة للحصول على فيديو احترافي مذهل</p>
+      </div>
+
+      <div class="steps-list">
+        <div class="step-item">
+          <div class="step-number-wrapper">
+            <div class="step-number">١</div>
+          </div>
+          <div class="step-content">
+            <h3 class="step-title">ارفع فيديوهك</h3>
+            <p class="step-desc">ارفع فيديوك بسهولة عن طريق السحب والإفلات أو اختيار الملف. ندعم جميع أنواع الفيديو: MP4, MOV, AVI, WebM وغيرها.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-number-wrapper">
+            <div class="step-number">٢</div>
+          </div>
+          <div class="step-content">
+            <h3 class="step-title">أضف التأثيرات</h3>
+            <p class="step-desc">اختر من مئات التأثيرات والفلاتر الاحترافية. أضف ترجمات تلقائية، نصوصاً متحركة، ستيكرز وموسيقى بنقرات بسيطة.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-number-wrapper">
+            <div class="step-number">٣</div>
+          </div>
+          <div class="step-content">
+            <h3 class="step-title">صدّر وشارك</h3>
+            <p class="step-desc">صدّر فيديوك بأعلى جودة وشاركه مباشرة على جميع منصات التواصل الاجتماعي بنقرة واحدة.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING SECTION -->
+  <section class="section" id="pricing">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge">
+          <div class="badge badge-purple">💎 الأسعار</div>
+        </div>
+        <h2 class="section-title heading-lg">اختر الخطة المناسبة لك</h2>
+        <p class="section-desc">ابدأ مجاناً وطور حسابك متى احتجت</p>
+      </div>
+
+      <div class="pricing-grid">
+        <!-- Free Plan -->
+        <div class="pricing-card glass-card">
+          <div class="pricing-plan-name">مجاني</div>
+          <div class="pricing-price">
+            <div class="pricing-amount">$0</div>
+            <div class="pricing-period">/شهر</div>
+          </div>
+          <p class="pricing-desc">مثالي للبداية والتجربة</p>
+          <ul class="pricing-features">
+            <li class="pricing-feature"><span class="pricing-feature-check">✓</span>5 فيديوهات شهرياً</li>
+            <li class="pricing-feature"><span class="pricing-feature-check">✓</span>720p جودة تصدير</li>
+            <li class="pricing-feature"><span class="pricing-feature-check">✓</span>20 فلتر أساسي</li>
+            <li class="pricing-feature"><span class="pricing-feature-check">✓</span>ترجمة تلقائية (3 لغات)</li>
+            <li class="pricing-feature"><span class="pricing-feature-check">✓</span>علامة مائية VideoForge</li>
+          </ul>
+          <a href="editor.html" class="btn btn-secondary pricing-btn">ابدأ مجاناً</a>
+        </div>
+
+        <!-- Pro Plan -->
+        <div class="pricing-card pricing-card-popular">
+          <div class="pricing-popular-badge">⭐ الأكثر شعبية</div>
+          <div class="pricing-plan-name">برو</div>
+          <div class="pricing-price">
+            <div class="pricing-amount">$19</div>
+            <div class="pricing-period">/شهر</div>
+          </div>
+          <p class="pricing-desc">للمحترفين وصناع المحتوى</p>
+          <ul class="pricing-features">
+            <li class="pricing-feature"><span class="pricing-feature-check">✓</span>فيديوهات غير محدودة</li>
+            <li class="pricing-feature"><span class="pricing-feature-check">✓</span>4K جودة تصدير</li>
+            <li class="pricing-feature"><span class="pricing-feature-check">✓</span>100+ فلتر احترافي</li>
+            <li class="pricing-feature"><span class="pricing-feature-check">✓</span>ترجمة بـ 50+ لغة</li>
+            <li class="pricing-feature"><span class="pricing-feature-check">✓</span>بدون علامة مائية</li>
+            <li class="pricing-feature"><span class="pricing-feature-check">✓</span>مكتبة موسيقى كاملة</li>
+          </ul>
+          <a href="editor.html" class="btn btn-primary pricing-btn">ابدأ التجربة المجانية</a>
+        </div>
+
+        <!-- Business Plan -->
+        <div class="pricing-card glass-card">
+          <div class="pricing-plan-name">الأعمال</div>
+          <div class="pricing-price">
+            <div class="pricing-amount">$49</div>
+            <div class="pricing-period">/شهر</div>
+          </div>
+          <p class="pricing-desc">للشركات والفرق</p>
+          <ul class="pricing-features">
+            <li class="pricing-feature"><span class="pricing-feature-check">✓</span>كل مميزات برو</li>
+            <li class="pricing-feature"><span class="pricing-feature-check">✓</span>حتى 10 أعضاء فريق</li>
+            <li class="pricing-feature"><span class="pricing-feature-check">✓</span>API للتكامل</li>
+            <li class="pricing-feature"><span class="pricing-feature-check">✓</span>تحليلات متقدمة</li>
+            <li class="pricing-feature"><span class="pricing-feature-check">✓</span>دعم أولوية 24/7</li>
+            <li class="pricing-feature"><span class="pricing-feature-check">✓</span>تخصيص العلامة التجارية</li>
+          </ul>
+          <a href="#" class="btn btn-ghost pricing-btn">تواصل معنا</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section" id="testimonials">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge">
+          <div class="badge badge-blue">💬 آراء العملاء</div>
+        </div>
+        <h2 class="section-title heading-lg">ماذا يقول مستخدمونا؟</h2>
+      </div>
+
+      <div class="testimonials-grid">
+        <div class="testimonial-card glass-card">
+          <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+          <p class="testimonial-text">"VideoForge AI غير طريقة عملي تماماً. الترجمة التلقائية مذهلة والتأثيرات احترافية جداً. نصحت به كل أصدقائي!"</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">أح</div>
+            <div>
+              <div class="testimonial-name">أحمد حسين</div>
+              <div class="testimonial-role">صانع محتوى - يوتيوب</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card glass-card">
+          <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+          <p class="testimonial-text">"استخدمه كل يوم لتحرير فيديوهات تيك توك. الفلاتر السينمائية رائعة وسهولة الاستخدام مذهلة. أفضل أداة جربتها!"</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar" style="background: linear-gradient(135deg, #ec4899, #8b5cf6);">سم</div>
+            <div>
+              <div class="testimonial-name">سارة محمد</div>
+              <div class="testimonial-role">مؤثرة - تيك توك</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card glass-card">
+          <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+          <p class="testimonial-text">"نستخدمه في شركتنا لإنتاج فيديوهات التسويق. وفرنا 70% من الوقت والتكلفة مقارنة بالتحرير اليدوي التقليدي."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar" style="background: linear-gradient(135deg, #06b6d4, #10b981);">خع</div>
+            <div>
+              <div class="testimonial-name">خالد العمر</div>
+              <div class="testimonial-role">مدير تسويق - شركة تقنية</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA SECTION -->
+  <section class="section cta-section">
+    <div class="container">
+      <div class="cta-box">
+        <div class="glow-orb glow-orb-purple" style="width:400px;height:400px;top:-150px;left:-100px;"></div>
+        <div class="glow-orb glow-orb-cyan" style="width:300px;height:300px;bottom:-100px;right:-50px;"></div>
+
+        <div class="badge badge-purple section-badge">🚀 ابدأ الآن</div>
+        <h2 class="cta-title heading-lg">حوّل فيديوهاتك إلى محتوى احترافي اليوم</h2>
+        <p class="cta-desc">انضم إلى أكثر من 2 مليون صانع محتوى يستخدمون VideoForge AI لإنتاج محتوى مذهل</p>
+        <div class="cta-actions">
+          <a href="editor.html" class="btn btn-primary btn-lg">🎬 ابدأ مجاناً الآن</a>
+          <a href="#features" class="btn btn-secondary btn-lg">تعرف على المميزات</a>
+        </div>
+        <p class="cta-note">✅ لا حاجة لبطاقة ائتمان · بدء فوري · مجاني للأبد</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="/" class="nav-logo">
+            <div class="nav-logo-icon">🎬</div>
+            <span>VideoForge AI</span>
+          </a>
+          <p class="footer-brand-desc">
+            محرر فيديو احترافي مدعوم بالذكاء الاصطناعي.
+            حوّل فيديوهاتك إلى محتوى مذهل في دقائق.
+          </p>
+          <div class="footer-socials">
+            <a href="#" class="footer-social-btn" title="Twitter">𝕏</a>
+            <a href="#" class="footer-social-btn" title="Instagram">📸</a>
+            <a href="#" class="footer-social-btn" title="YouTube">▶</a>
+            <a href="#" class="footer-social-btn" title="TikTok">♪</a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">المنتج</h4>
+          <ul class="footer-links">
+            <li><a href="#features">المميزات</a></li>
+            <li><a href="#effects">التأثيرات</a></li>
+            <li><a href="#pricing">الأسعار</a></li>
+            <li><a href="editor.html">المحرر</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">الموارد</h4>
+          <ul class="footer-links">
+            <li><a href="#">مركز المساعدة</a></li>
+            <li><a href="#">البرنامج التعليمي</a></li>
+            <li><a href="#">المدونة</a></li>
+            <li><a href="#">الـ API</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">الشركة</h4>
+          <ul class="footer-links">
+            <li><a href="#">من نحن</a></li>
+            <li><a href="#">وظائف</a></li>
+            <li><a href="#">الشركاء</a></li>
+            <li><a href="#">تواصل معنا</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copyright">© 2025 VideoForge AI. جميع الحقوق محفوظة.</p>
+        <div class="footer-legal">
+          <a href="#">سياسة الخصوصية</a>
+          <a href="#">شروط الاستخدام</a>
+          <a href="#">ملفات تعريف الارتباط</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
