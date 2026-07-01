@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VideoForge AI - محرر الفيديو</title>
+  <meta name="description" content="محرر فيديو احترافي مع تأثيرات ذكاء اصطناعي - ترجمة تلقائية، فلاتر، نصوص وأكثر" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/editor.css" />
+</head>
+<body>
+  <div class="editor-app" id="editorApp">
+
+    <!-- EDITOR HEADER -->
+    <header class="editor-header">
+      <div class="editor-header-left">
+        <a href="index.html" class="editor-back-btn">
+          ← الرئيسية
+        </a>
+        <div class="editor-project-name">
+          <input type="text" id="projectName" value="مشروع جديد" spellcheck="false" />
+        </div>
+        <span id="autoSaveStatus" style="font-size:0.72rem;color:#64748b;">● محفوظ</span>
+      </div>
+
+      <div class="editor-header-center">
+        <button class="editor-transport-btn" id="skipBackBtn" title="رجوع">⏮</button>
+        <button class="editor-transport-btn editor-play-btn" id="playPauseBtn" title="تشغيل/إيقاف">▶</button>
+        <button class="editor-transport-btn" id="skipFwdBtn" title="تقديم">⏭</button>
+        <div class="editor-timecode" id="timecode">00:00 / 00:00</div>
+      </div>
+
+      <div class="editor-header-right">
+        <button class="editor-undo-btn" id="undoBtn" title="تراجع">↩</button>
+        <button class="editor-redo-btn" id="redoBtn" title="إعادة">↪</button>
+        <button class="editor-export-btn" id="exportBtn">
+          ⬆ تصدير
+        </button>
+      </div>
+    </header>
+
+    <!-- EDITOR BODY -->
+    <div class="editor-body">
+
+      <!-- SIDEBAR ICONS -->
+      <div class="editor-sidebar-icons">
+        <button class="sidebar-icon-btn active" data-panel="effects" title="التأثيرات">
+          ✨<span>تأثيرات</span>
+        </button>
+        <button class="sidebar-icon-btn" data-panel="captions" title="الترجمة">
+          💬<span>ترجمة</span>
+        </button>
+        <button class="sidebar-icon-btn" data-panel="text" title="النصوص">
+          📝<span>نصوص</span>
+        </button>
+        <button class="sidebar-icon-btn" data-panel="filters" title="الفلاتر">
+          🎨<span>فلاتر</span>
+        </button>
+        <button class="sidebar-icon-btn" data-panel="music" title="الموسيقى">
+          🎵<span>موسيقى</span>
+        </button>
+        <div class="sidebar-icon-divider"></div>
+        <button class="sidebar-icon-btn" data-panel="stickers" title="الستيكرز">
+          🌟<span>ستيكر</span>
+        </button>
+        <button class="sidebar-icon-btn" data-panel="transitions" title="الانتقالات">
+          🔄<span>انتقال</span>
+        </button>
+        <button class="sidebar-icon-btn" data-panel="speed" title="السرعة">
+          ⚡<span>سرعة</span>
+        </button>
+      </div>
+
+      <!-- EFFECTS PANEL -->
+      <div class="effects-panel" id="effectsPanel">
+        <div class="panel-header">
+          <div class="panel-title" id="panelTitle">التأثيرات</div>
+          <input type="text" class="panel-search" placeholder="ابحث عن تأثير..." id="panelSearch" />
+        </div>
+
+        <div class="panel-content" id="panelContent">
+          <!-- Dynamically rendered based on active panel -->
+        </div>
+      </div>
+
+      <!-- MAIN EDITOR AREA -->
+      <div class="editor-main">
+
+        <!-- Format Selector -->
+        <div class="format-selector">
+          <button class="format-btn" data-format="vertical" title="عمودي 9:16">9:16</button>
+          <button class="format-btn active" data-format="horizontal" title="أفقي 16:9">16:9</button>
+          <button class="format-btn" data-format="square" title="مربع 1:1">1:1</button>
+        </div>
+
+        <!-- Canvas Area -->
+        <div class="canvas-area" id="canvasArea">
+          <div class="canvas-container">
+            <div class="video-canvas-wrapper horizontal" id="videoWrapper">
+
+              <!-- Drop Zone (shown when no video) -->
+              <div class="drop-zone" id="dropZone">
+                <div class="drop-zone-icon">🎬</div>
+                <div class="drop-zone-title">ارفع فيديوك هنا</div>
+                <p class="drop-zone-desc">اسحب وأفلت الفيديو أو اضغط للاختيار<br/>MP4, MOV, AVI, WebM مدعومة</p>
+                <button class="drop-zone-btn" id="chooseFileBtn">
+                  📁 اختر ملف
+                </button>
+                <input type="file" id="fileInput" accept="video/*" style="display:none;" />
+              </div>
+
+              <!-- Video Element (shown after upload) -->
+              <video id="videoElement" style="display:none;"></video>
+              <canvas id="previewCanvas"></canvas>
+
+              <!-- Captions Layer -->
+              <div class="captions-layer" id="captionsLayer" style="display:none;">
+                <div class="caption-text-display caption-style-neon" id="captionDisplay">
+                  VideoForge AI ✨
+                </div>
+              </div>
+
+              <!-- Text Overlays Layer -->
+              <div id="overlayLayer" style="position:absolute;inset:0;pointer-events:none;z-index:6;"></div>
+            </div>
+          </div>
+
+          <!-- Canvas Toolbar -->
+          <div class="canvas-toolbar">
+            <button class="canvas-tool-btn active" data-tool="select" title="اختيار">↖</button>
+            <button class="canvas-tool-btn" data-tool="text" title="إضافة نص">T</button>
+            <button class="canvas-tool-btn" data-tool="draw" title="رسم">✏</button>
+            <div class="canvas-tool-divider"></div>
+            <button class="canvas-tool-btn" data-tool="zoom-in" title="تكبير" id="zoomInBtn">+</button>
+            <button class="canvas-tool-btn" data-tool="zoom-out" title="تصغير" id="zoomOutBtn">−</button>
+            <div class="canvas-tool-divider"></div>
+            <button class="canvas-tool-btn" data-tool="crop" title="قص" id="cropBtn">⬜</button>
+            <button class="canvas-tool-btn" data-tool="flip" title="قلب" id="flipBtn">↔</button>
+            <div class="canvas-tool-divider"></div>
+            <button class="canvas-tool-btn" data-tool="fullscreen" title="ملء الشاشة" id="fullscreenBtn">⛶</button>
+          </div>
+        </div>
+
+        <!-- Timeline -->
+        <div class="timeline-container" id="timelineContainer">
+          <div class="timeline-toolbar">
+            <button class="timeline-tool-btn" id="splitBtn" title="تقسيم">✂</button>
+            <button class="timeline-tool-btn" id="deleteClipBtn" title="حذف">🗑</button>
+            <button class="timeline-tool-btn" id="duplicateBtn" title="تكرار">⧉</button>
+            <div style="width:1px;height:16px;background:rgba(255,255,255,0.06);margin:0 6px;"></div>
+            <button class="timeline-tool-btn" id="zoomOutTimelineBtn">−</button>
+            <span class="timeline-zoom-label" id="timelineZoom">1x</span>
+            <button class="timeline-tool-btn" id="zoomInTimelineBtn">+</button>
+            <div style="flex:1;"></div>
+            <span style="font-size:0.72rem;color:#64748b;" id="totalDuration">مدة: 0:00</span>
+          </div>
+
+          <div class="timeline-main">
+            <div class="timeline-tracks-labels">
+              <div class="track-label"><span class="track-label-icon">🎬</span>فيديو</div>
+              <div class="track-label"><span class="track-label-icon">🎵</span>صوت</div>
+              <div class="track-label"><span class="track-label-icon">💬</span>ترجمة</div>
+              <div class="track-label"><span class="track-label-icon">📝</span>نصوص</div>
+            </div>
+
+            <div class="timeline-tracks-area" id="timelineTracksArea">
+              <div class="timeline-ruler" id="timelineRuler">
+                <canvas id="rulerCanvas" width="2000" height="20"></canvas>
+              </div>
+              <div class="timeline-tracks" id="timelineTracks">
+                <div class="timeline-track" id="videoTrack"></div>
+                <div class="timeline-track" id="audioTrack"></div>
+                <div class="timeline-track" id="captionTrack"></div>
+                <div class="timeline-track" id="textTrack"></div>
+              </div>
+              <div class="timeline-playhead" id="playhead" style="height:calc(100% + 20px);top:-20px;left:0;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROPERTIES PANEL (right) -->
+      <div class="properties-panel" id="propertiesPanel">
+        <div class="panel-header">
+          <div class="panel-title">الخصائص</div>
+        </div>
+
+        <div class="prop-section" id="videoPropSection">
+          <div class="prop-section-title">الفيديو</div>
+          <div class="prop-row">
+            <span class="prop-label">التشبع</span>
+            <input type="range" class="control-slider" id="saturationSlider" min="0" max="200" value="100" />
+          </div>
+          <div class="prop-row">
+            <span class="prop-label">السطوع</span>
+            <input type="range" class="control-slider" id="brightnessSlider" min="0" max="200" value="100" />
+          </div>
+          <div class="prop-row">
+            <span class="prop-label">التباين</span>
+            <input type="range" class="control-slider" id="contrastSlider" min="0" max="200" value="100" />
+          </div>
+          <div class="prop-row">
+            <span class="prop-label">حدة</span>
+            <input type="range" class="control-slider" id="sharpnessSlider" min="0" max="100" value="0" />
+          </div>
+        </div>
+
+        <div class="prop-section" id="transformPropSection">
+          <div class="prop-section-title">التحويل</div>
+          <div class="prop-row">
+            <span class="prop-label">الدوران</span>
+            <input type="range" class="control-slider" id="rotationSlider" min="-180" max="180" value="0" />
+          </div>
+          <div class="prop-row">
+            <span class="prop-label">حجم</span>
+            <input type="range" class="control-slider" id="scaleSlider" min="50" max="200" value="100" />
+          </div>
+          <div class="prop-row">
+            <span class="prop-label">إمالة X</span>
+            <input type="range" class="control-slider" id="skewXSlider" min="-45" max="45" value="0" />
+          </div>
+        </div>
+
+        <div class="prop-section" id="captionPropSection">
+          <div class="prop-section-title">الترجمة</div>
+          <div class="caption-styles-grid">
+            <div class="caption-style-card active" data-style="neon">
+              <div class="caption-style-preview" style="color:#fff;-webkit-text-stroke:1px #8b5cf6;text-shadow:0 0 10px #8b5cf6;">Aa</div>
+              <div class="caption-style-name">Neon</div>
+            </div>
+            <div class="caption-style-card" data-style="box">
+              <div class="caption-style-preview" style="background:#000;color:#fff;padding:2px 5px;border-radius:2px;font-size:0.8rem;">Aa</div>
+              <div class="caption-style-name">Box</div>
+            </div>
+            <div class="caption-style-card" data-style="fire">
+              <div class="caption-style-preview" style="background:linear-gradient(135deg,#f97316,#ec4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Aa</div>
+              <div class="caption-style-name">Fire</div>
+            </div>
+            <div class="caption-style-card" data-style="outline">
+              <div class="caption-style-preview" style="color:#fff;-webkit-text-stroke:1px #000;font-weight:900;">Aa</div>
+              <div class="caption-style-name">Outline</div>
+            </div>
+          </div>
+
+          <div class="prop-row">
+            <span class="prop-label">الحجم</span>
+            <input type="range" class="control-slider" id="captionSizeSlider" min="12" max="48" value="28" />
+          </div>
+          <div class="prop-row">
+            <span class="prop-label">اللون</span>
+            <input type="color" class="prop-color-btn" id="captionColorPicker" value="#ffffff" />
+            <select class="prop-select" id="captionFontSelect">
+              <option value="Inter">Inter</option>
+              <option value="Outfit">Outfit</option>
+              <option value="Arial">Arial</option>
+              <option value="Georgia">Georgia</option>
+              <option value="'Courier New'">Courier</option>
+            </select>
+          </div>
+          <div class="prop-row" style="margin-top:8px;">
+            <button class="btn btn-primary" style="width:100%;justify-content:center;font-size:0.82rem;padding:10px;" id="generateCaptionsBtn">
+              🤖 توليد ترجمة تلقائية
+            </button>
+          </div>
+        </div>
+
+        <div class="prop-section" id="speedPropSection">
+          <div class="prop-section-title">سرعة التشغيل</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;">
+            <button class="btn btn-ghost btn-sm speed-preset" data-speed="0.25" style="font-size:0.75rem;padding:5px 10px;">0.25x</button>
+            <button class="btn btn-ghost btn-sm speed-preset" data-speed="0.5" style="font-size:0.75rem;padding:5px 10px;">0.5x</button>
+            <button class="btn btn-ghost btn-sm speed-preset active" data-speed="1" style="font-size:0.75rem;padding:5px 10px;background:rgba(139,92,246,0.2);border-color:rgba(139,92,246,0.4);">1x</button>
+            <button class="btn btn-ghost btn-sm speed-preset" data-speed="1.5" style="font-size:0.75rem;padding:5px 10px;">1.5x</button>
+            <button class="btn btn-ghost btn-sm speed-preset" data-speed="2" style="font-size:0.75rem;padding:5px 10px;">2x</button>
+          </div>
+          <div class="prop-row">
+            <span class="prop-label">مخصص</span>
+            <input type="range" class="control-slider" id="speedSlider" min="25" max="300" value="100" />
+          </div>
+          <div style="text-align:center;font-size:0.8rem;color:#a78bfa;margin-top:4px;" id="speedDisplay">1.0x</div>
+        </div>
+
+        <div class="prop-section">
+          <div class="prop-section-title">الصوت</div>
+          <div class="prop-row">
+            <span class="prop-label">مستوى</span>
+            <input type="range" class="control-slider" id="volumeSlider" min="0" max="200" value="100" />
+          </div>
+          <div class="prop-row">
+            <span class="prop-label" style="flex-shrink:0;">إزالة ضوضاء</span>
+            <label class="toggle-switch" style="margin-right:auto;">
+              <input type="checkbox" id="denoiseToggle" />
+              <span class="toggle-track" style="
+                display:inline-block;width:36px;height:20px;border-radius:10px;
+                background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.15);
+                cursor:pointer;position:relative;transition:all 0.2s;
+              "></span>
+            </label>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- EXPORT MODAL -->
+  <div class="modal-overlay" id="exportModal">
+    <div class="modal-box" style="position:relative;">
+      <h3 class="modal-title">⬆ تصدير الفيديو</h3>
+      <button class="modal-close" id="exportModalClose">✕</button>
+
+      <div id="exportOptions">
+        <div class="export-option selected" data-quality="1080p">
+          <div class="export-option-icon">🎬</div>
+          <div class="export-option-info">
+            <div class="export-option-name">Full HD 1080p</div>
+            <div class="export-option-desc">جودة عالية - مثالي لليوتيوب وانستغرام</div>
+          </div>
+          <div class="export-radio"></div>
+        </div>
+        <div class="export-option" data-quality="720p">
+          <div class="export-option-icon">📱</div>
+          <div class="export-option-info">
+            <div class="export-option-name">HD 720p</div>
+            <div class="export-option-desc">متوازن - مثالي للتيك توك وتويتر</div>
+          </div>
+          <div class="export-radio"></div>
+        </div>
+        <div class="export-option" data-quality="4k">
+          <div class="export-option-icon">✨</div>
+          <div class="export-option-info">
+            <div class="export-option-name">4K Ultra HD</div>
+            <div class="export-option-desc">أعلى جودة - يتطلب خطة Pro</div>
+          </div>
+          <div class="export-radio"></div>
+        </div>
+
+        <div style="margin-top:20px;">
+          <button class="btn btn-primary" style="width:100%;justify-content:center;" id="startExportBtn">
+            🚀 بدء التصدير
+          </button>
+        </div>
+      </div>
+
+      <div id="exportProgress" style="display:none;text-align:center;padding:20px 0;">
+        <div style="font-size:48px;margin-bottom:16px;animation:spin-slow 2s linear infinite;display:inline-block;">⚙</div>
+        <div style="font-weight:700;margin-bottom:16px;">جاري التصدير...</div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <div class="progress-label" id="progressLabel">0%</div>
+      </div>
+
+      <div id="exportDone" style="display:none;text-align:center;padding:20px 0;">
+        <div style="font-size:56px;margin-bottom:16px;">✅</div>
+        <div style="font-weight:700;font-size:1.1rem;margin-bottom:8px;">تم التصدير بنجاح!</div>
+        <p style="color:#94a3b8;font-size:0.88rem;margin-bottom:20px;">تم حفظ الفيديو على جهازك</p>
+        <button class="btn btn-primary" style="width:100%;justify-content:center;" id="closeExportBtn">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast">
+    <span class="toast-icon" id="toastIcon">✅</span>
+    <span id="toastMsg">تم بنجاح</span>
+  </div>
+
+  <script src="js/effects.js"></script>
+  <script src="js/timeline.js"></script>
+  <script src="js/editor.js"></script>
+</body>
+</html>
